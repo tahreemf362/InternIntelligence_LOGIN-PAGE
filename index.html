@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Page</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+</head>
+<body>
+  <div class="container">
+    <!-- Left Side Image -->
+    <div class="left-side">
+      <img src="img.jpg" alt="Login Image">
+    </div>
+
+    <!-- Right Side Login Form -->
+    <div class="right-side">
+      <div class="login-card">
+        <h2>Login</h2>
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="email">Username/Email</label>
+            <input type="email" id="email" placeholder="Enter your email" required>
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter your password" required>
+          </div>
+          <div class="form-group checkbox">
+            <input type="checkbox" id="remember">
+            <label for="remember">Remember Me</label>
+          </div>
+          <button type="submit" class="login-btn">Login</button>
+          <p class="links">
+            <a href="#" id="forgot-password">Forgot Password?</a> | 
+            <a href="#" id="signup">Sign Up</a>
+          </p>
+          <p id="error-msg" class="error-msg"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+
+</body>
+<div id="particles"></div>
+
+</html>
+<script>
+  const particlesContainer = document.getElementById("particles");
+
+  for (let i = 0; i < 50; i++) {
+    const particle = document.createElement("div");
+    particle.classList.add("particle");
+    const size = Math.random() * 6 + 4; // size 4px–10px
+    particle.style.width = `${size}px`;
+    particle.style.height = `${size}px`;
+    particle.style.left = `${Math.random() * 100}vw`;
+    particle.style.animationDuration = `${Math.random() * 10 + 5}s`;
+    particle.style.opacity = Math.random();
+    particlesContainer.appendChild(particle);
+  }
+</script>

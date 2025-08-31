@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Homepage</title>
+  <style>
+    body, html {
+      height: 100%;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: url("img.jpg") no-repeat center center/cover;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .welcome-box {
+      background: rgba(0, 0, 0, 0.4); /* subtle dark overlay */
+      padding: 40px 60px;
+      border-radius: 15px;
+      text-align: center;
+      color: #fff;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .welcome-box h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .welcome-box p {
+      margin-top: 15px;
+      font-size: 1.2rem;
+      font-style: italic;
+      letter-spacing: 1px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="welcome-box">
+    <h1 id="welcomeText">WELCOME USER</h1>
+    <p>YOU ARE SUCCESSFULLY LOGIN!</p>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+
+    // Firebase config (same as your login page)
+    const firebaseConfig = {
+      apiKey: "AIzaSyDpKbWFNy1UfY6HeTsgIWPFF3O7uKULwDU",
+      authDomain: "login-3ac0a.firebaseapp.com",
+      projectId: "login-3ac0a",
+      storageBucket: "login-3ac0a.firebasestorage.app",
+      messagingSenderId: "1000518044958",
+      appId: "1:1000518044958:web:465b9ee5187ecbe9d68d0f",
+      measurementId: "G-631RLXSV5P"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    // Check if user is logged in
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        const email = user.email;
+        const username = email.split("@")[0]; // take part before @
+        document.getElementById("welcomeText").textContent = `WELCOME @${username}`;
+      } else {
+        // If not logged in, redirect back to login
+        window.location.href = "index.html";
+      }
+    });
+  </script>
+</body>
+</html>
